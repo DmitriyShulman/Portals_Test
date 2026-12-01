@@ -13,6 +13,7 @@ namespace App.Presentation.Common
         [SerializeField] private float duration = 1f;
         [SerializeField] private bool flipScreenshotVertically;
         [SerializeField] private int firstSceneBuildIndex = 0;
+        private const int FallbackFps = 90;
 
         private static Runner runner;
 
@@ -25,6 +26,14 @@ namespace App.Presentation.Common
             selectedIndex = 0;
             history.Clear();
             runner = null;
+        }
+        
+        private void Awake()
+        {
+            QualitySettings.vSyncCount = 0;
+
+            int refreshRate = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
+            Application.targetFrameRate = refreshRate > 0 ? refreshRate : FallbackFps;
         }
 
         private void Start()
