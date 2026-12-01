@@ -853,6 +853,8 @@ MonoBehaviour:
   transitionFeatureNames:
   - FirstTransition
   - SecondTransition
+  - ThirdTransition
+  - FourthTransition
   duration: 2
   flipScreenshotVertically: 1
   firstSceneBuildIndex: 0
